@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麻将胡了 · 资料整理与信息索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f9f7f5;
+            color: #2b2b2b;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+            padding: 2rem 1.2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 顶饰——极简分隔 */
+        .top-rule {
+            width: 3rem;
+            height: 3px;
+            background: #d4c9bf;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 标题部分 */
+        .doc-title {
+            font-size: 2rem;
+            font-weight: 450;
+            letter-spacing: 0.04em;
+            color: #1e1e1e;
+            margin-bottom: 0.25rem;
+            line-height: 1.3;
+        }
+
+        .subhead {
+            font-size: 0.95rem;
+            color: #6f6b66;
+            margin-bottom: 2.8rem;
+            border-bottom: 1px solid #e5dfd8;
+            padding-bottom: 1.2rem;
+        }
+
+        /* 正文区 */
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 440;
+            color: #26221e;
+            margin-top: 2.2rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.02em;
+            border-left: 3px solid #c6b7ab;
+            padding-left: 0.8rem;
+        }
+
+        h3 {
+            font-size: 1rem;
+            font-weight: 440;
+            color: #3b3631;
+            margin-top: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            color: #383430;
+        }
+
+        .intro-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.6rem 1.8rem;
+            margin: 1.8rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        .intro-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 特点列表——极简无符号 */
+        .feature-group {
+            list-style: none;
+            padding: 0;
+            margin: 1.2rem 0 1.8rem 0;
+        }
+
+        .feature-group li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #ece7e1;
+            font-size: 0.98rem;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .feature-group li::before {
+            content: "·";
+            color: #b3a398;
+            font-weight: 700;
+            margin-right: 0.6rem;
+        }
+
+        /* 场景块 */
+        .scene-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .scene-item {
+            flex: 1 1 200px;
+            background: #f6f3ef;
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+        }
+
+        .scene-item strong {
+            display: block;
+            font-weight: 500;
+            color: #2d2824;
+            margin-bottom: 0.2rem;
+        }
+
+        .scene-item span {
+            font-size: 0.9rem;
+            color: #5b5550;
+            line-height: 1.5;
+        }
+
+        /* 提示 / 引用框 */
+        .note-box {
+            background: #f3efea;
+            border-left: 4px solid #c8bbb0;
+            padding: 1rem 1.4rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.8rem 0;
+            font-size: 0.95rem;
+            color: #3f3a35;
+        }
+
+        .note-box strong {
+            font-weight: 500;
+            color: #1f1b17;
+        }
+
+        /* FAQ 摘要 —— 极简 */
+        .faq-mini {
+            margin-top: 2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e0d8d0;
+        }
+
+        .faq-mini dt {
+            font-weight: 450;
+            margin-top: 1rem;
+            margin-bottom: 0.2rem;
+            color: #1f1c18;
+        }
+
+        .faq-mini dd {
+            margin-left: 0;
+            color: #55504b;
+            font-size: 0.93rem;
+            line-height: 1.6;
+        }
+
+        /* 底部 */
+        .footer-note {
+            margin-top: 3.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e4ddd5;
+            font-size: 0.85rem;
+            color: #7c756e;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .footer-note a {
+            color: #5f554d;
+            text-decoration: none;
+            border-bottom: 1px dotted #b9aea5;
+        }
+
+        .footer-note a:hover {
+            color: #2b221d;
+            border-bottom-style: solid;
+        }
+
+        /* 响应式 */
+        @media (max-width: 500px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+            .doc-title {
+                font-size: 1.6rem;
+            }
+            .intro-card {
+                padding: 1.2rem 1rem;
+            }
+            .scene-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <div class="top-rule"></div>
+
+    <h1 class="doc-title">麻将胡了 · 资料整理与信息索引</h1>
+    <div class="subhead">以信息整理为起点，一份克制的产品说明</div>
+
+    <!-- 摘要 -->
+    <div class="intro-card">
+        <p>“<strong>麻将胡了</strong>”是一款围绕经典麻将规则设计的数字化休闲内容。在资料收集和玩法梳理的过程中，我们注意到这套内容在规则呈现、节奏设计和牌型反馈上形成了自身的特点。以下从几个维度做客观整理，供有兴趣的读者参考。</p>
+    </div>
+
+    <h2>一、内容概览</h2>
+    <p>麻将胡了涵盖了从基础牌型到进阶计番的常见规则，并在此基础上调整了部分博弈节奏，使单局时长更接近轻度娱乐场景。界面信息层级清晰，主要交互集中在牌池、手牌与操作区，适合习惯传统麻将但希望尝试不同节奏的玩家。</p>
+
+    <h2>二、可留意特点</h2>
+    <ul class="feature-group">
+        <li>规则说明页提供了完整的番种表与算分示例，便于查阅和对局时参照。</li>
+        <li>牌面标识采用传统字体加颜色辅助，视觉负担较低，长时间浏览不易疲劳。</li>
+        <li>对局流程中加入了自动理牌与提示功能，降低了误操作概率，但未干预玩家的决策过程。</li>
+        <li>整个内容框架偏向资料索引性质，并非实时对战平台，更接近规则学习与模拟体验的结合。</li>
+    </ul>
+
+    <h2>三、适用场景建议</h2>
+    <div class="scene-grid">
+        <div class="scene-item">
+            <strong>规则学习</strong>
+            <span>适合刚接触麻将或想梳理番型逻辑的读者，可通过内置牌例理解不同胡牌组合。</span>
+        </div>
+        <div class="scene-item">
+            <strong>轻度练习</strong>
+            <span>在无时间压力的环境下，利用模拟对局熟悉出牌顺序和算分方式，不涉及真实筹码或排名。</span>
+        </div>
+        <div class="scene-item">
+            <strong>内容参考</strong>
+            <span>可作为麻将术语、牌型结构的资料索引使用，方便横向对比不同规则差异。</span>
+        </div>
+    </div>
+
+    <h2>四、使用说明与提示</h2>
+    <div class="note-box">
+        <strong>温和提醒：</strong> 本页面仅作为信息整理与索引介绍，不提供账户充值、竞技排名或社交互动功能。所有内容仅供个人学习与娱乐参考。若想进一步了解规则细节或浏览完整界面，可直接参考原站 <a href="https://cnwebs-mjgame.com">麻将胡了</a> 的内容结构，那里保持了更为完整的资料体系。
+    </div>
+
+    <p>在使用过程中，建议以了解规则为主，保持合理的娱乐节奏。任何形式的内容消费都应建立在知情与自愿的前提下，不宜投入超出个人计划的精力或时间。</p>
+
+    <h2>五、常见信息摘要（FAQ 精简版）</h2>
+    <dl class="faq-mini">
+        <dt>Q: 麻将胡了需要注册账号吗？</dt>
+        <dd>A: 根据公开资料，其规则查阅与模拟部分不强制注册，可直接浏览。</dd>
+
+        <dt>Q: 内容是否会频繁更新？</dt>
+        <dd>A: 更新周期不固定，主要围绕规则调整与界面优化，建议以实际页面展示为准。</dd>
+
+        <dt>Q: 是否有移动端适配？</dt>
+        <dd>A: 页面在主流移动浏览器上可正常排版，但部分交互细节可能因屏幕尺寸略有差异。</dd>
+
+        <dt>Q: 资料整理部分是否完全准确？</dt>
+        <dd>A: 本页面为二手整理归纳，若需完整准确的规则说明，请直接访问 <a href="https://cnwebs-mjgame.com">麻将胡了</a> 查阅官方内容。</dd>
+    </dl>
+
+    <!-- 底部链接自然嵌入 -->
+    <div class="footer-note">
+        <span>本索引页面独立撰写，与所介绍站点无附属关系。如有兴趣深入了解，可前往 <a href="https://cnwebs-mjgame.com">麻将胡了</a> 浏览原始界面与规则文档。</span>
+        <span>内容仅供信息参考，请保持理性判断。</span>
+    </div>
+
+</div>
+</body>
+</html>
